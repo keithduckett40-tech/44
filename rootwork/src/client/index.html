@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>Rootwork</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <h1>Rootwork <span id="num"></span></h1>
+            <p id="sub" class="muted">Loading today's roots…</p>
+          </div>
+        </div>
+        <div class="meters">
+          <div class="meter"><b id="taps">0</b><span>taps</span></div>
+          <div class="meter"><b id="par">–</b><span>par</span></div>
+          <div class="meter"><b id="time">0:00</b><span>time</span></div>
+        </div>
+      </header>
+
+      <section class="stage">
+        <div id="board" class="board" role="grid" aria-label="Rootwork board"></div>
+        <aside class="side">
+          <div id="streak" class="card streak hidden"></div>
+          <div class="card">
+            <h2>Today's growers</h2>
+            <p id="stats" class="muted">No one has solved today's puzzle yet.</p>
+            <ol id="leaders" class="leaders"></ol>
+          </div>
+          <div class="card help">
+            <h2>How to play</h2>
+            <p>Tap a tile to turn it. Join every root to the glowing seed, with no loose ends. Fewer taps ranks higher, and time breaks ties. A new puzzle grows every day at midnight UTC, bigger as the week goes on.</p>
+          </div>
+        </aside>
+      </section>
+
+      <div id="win" class="win hidden" role="dialog" aria-live="polite">
+        <div class="win-card">
+          <h2>The roots are whole</h2>
+          <p id="win-line"></p>
+          <p id="win-rank" class="muted"></p>
+          <div class="win-actions">
+            <button id="copy" class="btn">Copy result</button>
+            <button id="close" class="btn ghost">View board</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

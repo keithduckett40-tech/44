@@ -1,0 +1,19 @@
+Code.gs:1: [library/global function hoisting across files] V8 loads files in order; a global that calls a function from a later file may run before it exists. Move into a function or lazy-init.
+    var SHEET = getSheet();
+Code.gs:4: [for each...in] Rhino-only syntax. Use for...of (arrays) or Object.values(). Auto-fixable.
+    for each (var r in rows) {
+Code.gs:5: [Logger is fine, console preferred] Works in V8, but console.log() gives structured Cloud Logging. Optional.
+    Logger.log(r[0]);
+Code.gs:9: [conditional catch] catch (e if cond) is not valid in V8. Use catch (e) { if (cond) {...} else { throw e; } }.
+    } catch (e if e instanceof TypeError) {
+Code.gs:10: [Logger is fine, console preferred] Works in V8, but console.log() gives structured Cloud Logging. Optional.
+    Logger.log('type');
+Code.gs:12: [Date.getYear()] getYear() returns year-1900 in V8 (Rhino returned the full year for 2000+). Use getFullYear(). Auto-fixable.
+    var y = new Date().getYear();
+Code.gs:13: [Date parsing of non-ISO strings] V8 parses date strings differently. Build dates with new Date(y, m-1, d) or Utilities.parseDate().
+    var d = new Date('12/05/2026');
+Code.gs:14: [toLocaleDateString/Number formatting] Output format can differ in V8. Use Utilities.formatDate(date, tz, pattern) for stable output.
+    return d.toLocaleDateString();
+
+8 issue(s) in 1 file(s). 
+Remember to set "runtimeVersion": "V8" in appsscript.json.

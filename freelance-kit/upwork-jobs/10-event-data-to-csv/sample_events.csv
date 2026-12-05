@@ -1,0 +1,4 @@
+name,start,end,timezone_offset,venue,address,city,region,postal_code,country,price_min,price_max,currency,organizer,url,status,source
+Holiday Market,2026-12-06,,,Fair Park,,,,,,0.0,0.0,USD,,sample_pages/venue.html,,sample_pages/venue.html
+City Council Open House,2026-12-09 18:30,,-06:00,City Hall,,,,,,,,,,,,sample_pages/calendar.html
+Jazz Night with The Blue Notes,2026-12-12 20:00,2026-12-12 23:00,-06:00,The Green Room,412 Elm St,Dallas,TX,75201,US,25.0,60.0,USD,Green Room Live,https://example.com/jazz,EventScheduled,sample_pages/venue.html

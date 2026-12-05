@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS purchase_prices (supplier VARCHAR(200), sku VARCHAR(80), product VARCHAR(300), unit VARCHAR(20), unit_price_usd DECIMAL(14,4), original_currency CHAR(3), purchase_date DATE, outlier BOOLEAN);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Acme Supply', 'AB100', 'Steel bolt M8', 'each', 1.25, 'USD', '2026-11-03', 0);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Acme Supply', 'AB100', 'Steel bolt M8', 'each', 1.2, 'USD', '2026-11-20', 0);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Nordwerk', 'AB100', 'Steel bolt M8', 'each', 1.188, 'EUR', '2026-10-15', 0);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Nordwerk', 'CX7', 'Copper pipe 1m', 'each', 14.0292, 'EUR', '2026-10-15', 0);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Pacific Parts', 'CX7', 'Copper pipe 1m', 'each', 13.5, 'USD', '2026-11-02', 0);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Pacific Parts', 'CX7', 'Copper pipe 1m', 'each', 135.0, 'USD', '2026-11-29', 1);
+INSERT INTO purchase_prices (supplier, sku, product, unit, unit_price_usd, original_currency, purchase_date, outlier) VALUES ('Pacific Parts', '', 'Gasket set', 'each', NULL, 'USD', '2026-11-29', 0);

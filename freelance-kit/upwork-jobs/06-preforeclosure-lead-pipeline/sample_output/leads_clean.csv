@@ -1,0 +1,5 @@
+is_new,score,case_number,filing_date,owner_first,owner_last,owner,owner_is_entity,property_address,city,zip,county,mailing_address,absentee_owner,plaintiff,amount,est_value,equity_pct,source_file
+True,100,2026CH02010,2026-12-01,Thi,Nguyen,"Nguyen, Thi",False,77 Maple Rd,Naperville,60540,,1200 Main St Aurora IL,True,Rocket Mortgage,150000.0,420000.0,64.3,dupage_export.csv
+True,90,2026CH01234,2026-11-20,John,Smith,"SMITH, JOHN A",False,123 North Oak Street,Chicago,60614,,123 N Oak St,False,Wells Fargo Bank NA,185000.0,310000.0,40.3,cook_county_export.csv
+True,70,2026CH01299,2026-10-02,Maria,Garcia,MARIA GARCIA AND LUIS GARCIA,False,45 W. Elm Avenue,Chicago,60610,,PO Box 77 Evanston IL,True,US Bank,240500.0,260000.0,7.5,cook_county_export.csv
+True,30,2026CH00871,2026-06-15,,Acme Holdings LLC,ACME HOLDINGS LLC,True,9 Lake Shore Drive Apt 5,Chicago,60611,,9 Lake Shore Dr Apt 5,False,Chase,1100000.0,950000.0,-15.8,cook_county_export.csv

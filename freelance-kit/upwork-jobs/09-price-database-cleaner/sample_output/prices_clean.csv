@@ -1,0 +1,8 @@
+supplier,sku,product,unit,unit_price_usd,original_currency,purchase_date,outlier
+Acme Supply,AB100,Steel bolt M8,each,1.25,USD,2026-11-03,False
+Acme Supply,AB100,Steel bolt M8,each,1.2,USD,2026-11-20,False
+Nordwerk,AB100,Steel bolt M8,each,1.188,EUR,2026-10-15,False
+Nordwerk,CX7,Copper pipe 1m,each,14.0292,EUR,2026-10-15,False
+Pacific Parts,CX7,Copper pipe 1m,each,13.5,USD,2026-11-02,False
+Pacific Parts,CX7,Copper pipe 1m,each,135.0,USD,2026-11-29,True
+Pacific Parts,,Gasket set,each,,USD,2026-11-29,False

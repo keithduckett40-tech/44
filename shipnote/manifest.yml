@@ -1,0 +1,101 @@
+modules:
+  jira:projectPage:
+    - key: shipnote-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Shipnote
+  rovo:agent:
+    - key: shipnote-agent
+      name: Shipnote
+      description: Checks whether a Jira release is ready to ship and writes its release notes.
+      prompt: resource:agent-prompt;prompt.txt
+      conversationStarters:
+        - Is our next release ready to ship?
+        - Write customer-facing release notes for the next version
+        - What is blocking this release?
+      actions:
+        - list-versions
+        - get-release-report
+        - publish-release-notes
+  action:
+    - key: list-versions
+      name: List versions
+      function: listVersions
+      actionVerb: GET
+      description: >
+        Lists the unarchived versions (releases) of a Jira project, with release dates and whether each is released.
+        Use it when the user has not named a version or names one that may not exist.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, such as ABC. Leave empty to use the project the user is viewing.
+    - key: get-release-report
+      name: Get release report
+      function: getReleaseReport
+      actionVerb: GET
+      description: >
+        Readiness report for a Jira version: score, verdict, open high-priority issues, risks, all issues and
+        draft release notes. Use for any question about whether a release is ready, what blocks it, or what is in it.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, such as ABC. Leave empty to use the project the user is viewing.
+        version:
+          title: Version name
+          type: string
+          required: false
+          description: Exact version name, such as 2.4.0. Leave empty for the next unreleased version.
+    - key: publish-release-notes
+      name: Publish release notes
+      function: publishReleaseNotes
+      actionVerb: CREATE
+      description: >
+        Creates a new Confluence page with release notes. Only use it after the user has seen the final notes and
+        asked to publish them, and has given a Confluence space key.
+      inputs:
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: true
+          description: Key of the Confluence space to publish in, such as ENG.
+        title:
+          title: Page title
+          type: string
+          required: true
+          description: Title for the page, such as "Acme 2.4.0 release notes".
+        markdown:
+          title: Release notes
+          type: string
+          required: true
+          description: The final release notes in Markdown, using headings and bullet lists.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: listVersions
+      handler: index.listVersions
+    - key: getReleaseReport
+      handler: index.getReleaseReport
+    - key: publishReleaseNotes
+      handler: index.publishReleaseNotes
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: agent-prompt
+    path: prompts
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:space:confluence
+    - write:page:confluence
+    - read:page:confluence

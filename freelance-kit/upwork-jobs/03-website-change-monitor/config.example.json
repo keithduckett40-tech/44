@@ -1,0 +1,16 @@
+{
+  "interval": 60,
+  "jitter": 10,
+  "targets": [
+    {
+      "name": "Appointment page",
+      "url": "https://example.com/appointments",
+      "selector": "#availability",
+      "alert_when_missing": "No appointments available"
+    }
+  ],
+  "telegram_token": "PUT-BOT-TOKEN-HERE",
+  "telegram_chat_id": "PUT-CHAT-ID-HERE",
+  "webhook_url": null,
+  "smtp": {}
+}

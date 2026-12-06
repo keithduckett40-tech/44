@@ -27,5 +27,5 @@ Upwork's public pages don't show direct links, so find each job by searching its
 ## Profiles
 profiles/upwork-and-pph-profile.md: same text for both sites.
 
-## Not used
-fiverr/: gig drafts written before you said posted jobs only. Kept for reference.
+## Fiverr
+fiverr/: 3 gigs ready to publish (copy, packages, FAQ, cover images in fiverr/images).

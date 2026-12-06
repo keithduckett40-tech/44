@@ -28,4 +28,10 @@ Upwork's public pages don't show direct links, so find each job by searching its
 profiles/upwork-and-pph-profile.md: same text for both sites.
 
 ## Fiverr
-fiverr/: 3 gigs ready to publish (copy, packages, FAQ, cover images in fiverr/images).
+fiverr/: 4 gigs ready to publish (copy, packages, FAQ, requirements, cover images in fiverr/images). New Fiverr sellers can have 4 active gigs, so this is the full allowed set.
+- gig-1 Python automation ($30/$90/$250)
+- gig-2 Google Sheets / Excel automation ($25/$80/$220)
+- gig-3 Data cleanup and scraping ($20/$60/$180)
+- gig-4 AI website chatbot ($60/$150/$350), working demo in fiverr/samples/faq-chatbot (run `python bot.py`, tests: `python test_bot.py`)
+
+The Upwork and PeoplePerHour proposals below are NOT being used (no bidding). Their tested samples serve as Fiverr portfolio/gallery items.

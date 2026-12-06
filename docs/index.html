@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoneDesk | Done-for-you automation, spreadsheets, data cleanup and research</title>
+<meta name="description" content="Fixed-price, done-for-you work: Python and Google Sheets automation, Excel tools, data cleanup, lead lists, research and writing. Pay by PayPal, delivery in days.">
+<style>
+  :root{--ink:#14181f;--muted:#5b6472;--line:#e3e6ea;--bg:#f7f8fa;--card:#fff;--brand:#1f5eff;--brand-ink:#fff;--ok:#0a7d4f}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--brand)}
+  nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:15px}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:72px 0 56px;background:var(--card);border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 16px;max-width:780px}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 28px}
+  .btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{filter:brightness(.92)}
+  .btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand);margin-left:10px}
+  .ticks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+  .ticks li::before{content:"✓ ";color:var(--ok);font-weight:700}
+  section{padding:64px 0}
+  h2{font-size:30px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 32px;max-width:680px}
+  .grid{display:grid;gap:20px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{margin:0 0 6px;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .price{font-size:36px;font-weight:800;margin:6px 0 2px}
+  .price small{font-size:15px;color:var(--muted);font-weight:500}
+  .pkg ul{padding-left:18px;margin:14px 0 20px;font-size:15px}
+  .pkg ul li{margin:4px 0}
+  .pkg .btn{width:100%;text-align:center}
+  .pkg.feat{border:2px solid var(--brand);position:relative}
+  .pkg.feat::before{content:"Most ordered";position:absolute;top:-12px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .meta{font-size:14px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f0f2f5;font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.p{white-space:nowrap;font-weight:700}
+  td.a{white-space:nowrap;text-align:right}
+  .sample{display:flex;flex-direction:column;justify-content:space-between}
+  .sample .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#eaf0ff;padding:2px 8px;border-radius:20px;margin-bottom:10px}
+  .sample a.dl{margin-top:14px;font-weight:600;font-size:15px;text-decoration:none}
+  ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+  ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;margin-bottom:10px}
+  ol.steps b{display:block;margin-bottom:4px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+  summary{font-weight:600;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  .order{background:var(--ink);color:#fff}
+  .order h2{color:#fff}
+  .order .sub{color:#b9c0cc}
+  .order .card{background:#1d232d;border-color:#2b3340;color:#fff}
+  .order .card p{color:#b9c0cc}
+  #pp-notice{display:none;background:#fff4d6;color:#5a4300;border-radius:8px;padding:12px 16px;margin-top:20px;font-size:15px}
+  footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);background:var(--card)}
+  @media(max-width:640px){nav a:not(.cta){display:none}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Done<span>Desk</span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#samples">Samples</a>
+      <a href="#faq">FAQ</a>
+      <a class="cta" href="#order">Order</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Hand off the spreadsheet, script or data job you keep putting off.</h1>
+    <p class="lead">Fixed-price, done-for-you work: Python and Google Sheets automation, Excel tools, data cleanup, lead lists, research and writing. You describe it, pay by PayPal, and get finished, tested files back.</p>
+    <a class="btn" href="#pricing">See packages and prices</a>
+    <a class="btn ghost" href="#samples">Download real samples</a>
+    <ul class="ticks">
+      <li>Fixed prices, no hourly surprises</li>
+      <li>Tested before delivery</li>
+      <li>You own everything delivered</li>
+      <li>Free revisions until it matches your brief</li>
+    </ul>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What gets done</h2>
+    <p class="sub">Each job is built with AI-assisted tools, then run and checked against your sample data before you see it.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Automation scripts</h3><p>Python scripts that watch websites, process files, rename and sort folders, send email/Telegram/Slack alerts, or move data between apps.</p></div>
+      <div class="card"><h3>Spreadsheets &amp; Excel tools</h3><p>Formulas, dashboards, calculators, estimating and quoting sheets, trackers, Google Apps Script buttons and add-ons.</p></div>
+      <div class="card"><h3>Data cleanup</h3><p>Duplicates, messy names, addresses, dates and prices turned into one clean Excel/CSV, with a report of every change.</p></div>
+      <div class="card"><h3>Integrations &amp; migrations</h3><p>Webhooks, small APIs, PostgreSQL, CRM moves (Zoho, monday.com, HubSpot, Airtable) with field mapping and a dry run.</p></div>
+      <div class="card"><h3>Research &amp; lead lists</h3><p>Company and contact lists from public sources, competitor and market research, delivered as a sortable spreadsheet with sources.</p></div>
+      <div class="card"><h3>Writing</h3><p>Product descriptions, website copy, blog posts, SOPs, how-to guides and email sequences, edited to your voice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <p class="sub">Pick the size that fits. Not sure? Order Quick Fix with your description; if the job is bigger, you'll get an exact quote before any extra work, and you can get a refund if it's not for you.</p>
+    <div class="grid g3">
+      <div class="card pkg">
+        <h3>Quick Fix</h3>
+        <div class="price">$25</div>
+        <div class="meta">Delivered in 1 to 2 days</div>
+        <ul>
+          <li>One formula, macro or sheet fix</li>
+          <li>One small script (one task)</li>
+          <li>Clean up to 1,000 rows</li>
+          <li>Up to 500 words of writing</li>
+          <li>1 revision</li>
+        </ul>
+        <a class="btn order-btn" data-amount="25" data-item="Quick Fix" href="#order">Order Quick Fix by PayPal</a>
+      </div>
+      <div class="card pkg feat">
+        <h3>Standard</h3>
+        <div class="price">$75</div>
+        <div class="meta">Delivered in 2 to 3 days</div>
+        <ul>
+          <li>Complete spreadsheet tool or tracker</li>
+          <li>Automation script with alerts or scheduling</li>
+          <li>Clean up to 10,000 rows + change report</li>
+          <li>50-row researched lead or company list</li>
+          <li>Up to 1,500 words of writing</li>
+          <li>3 revisions</li>
+        </ul>
+        <a class="btn order-btn" data-amount="75" data-item="Standard" href="#order">Order Standard by PayPal</a>
+      </div>
+      <div class="card pkg">
+        <h3>Pro</h3>
+        <div class="price">$200</div>
+        <div class="meta">Delivered in 3 to 5 days</div>
+        <ul>
+          <li>Multi-step automation or integration</li>
+          <li>Apps Script bot, webhook or small API + database</li>
+          <li>CRM or data migration with dry run</li>
+          <li>Clean up to 100,000 rows</li>
+          <li>Setup guide + unlimited revisions for 14 days</li>
+        </ul>
+        <a class="btn order-btn" data-amount="200" data-item="Pro" href="#order">Order Pro by PayPal</a>
+      </div>
+    </div>
+
+    <h3 style="margin:48px 0 12px">Fixed-price add-ons and single jobs</h3>
+    <table>
+      <tr><th>Job</th><th>What you get</th><th>Price</th><th></th></tr>
+      <tr><td>Lead list, 100 rows</td><td>Company, website, location, category, public contact page, source link</td><td class="p">$60</td><td class="a"><a class="order-btn" data-amount="60" data-item="Lead list 100" href="#order">Order</a></td></tr>
+      <tr><td>Blog post or article</td><td>1,000 words, researched, SEO title and meta description</td><td class="p">$35</td><td class="a"><a class="order-btn" data-amount="35" data-item="Article 1000 words" href="#order">Order</a></td></tr>
+      <tr><td>Product descriptions, 10</td><td>Benefit-led descriptions in your brand voice</td><td class="p">$30</td><td class="a"><a class="order-btn" data-amount="30" data-item="10 product descriptions" href="#order">Order</a></td></tr>
+      <tr><td>Rush delivery</td><td>Any package delivered within 24 hours</td><td class="p">+$20</td><td class="a"><a class="order-btn" data-amount="20" data-item="Rush add-on" href="#order">Add</a></td></tr>
+      <tr><td>Monthly upkeep</td><td>Fixes and small changes to anything delivered, for 30 days</td><td class="p">$40</td><td class="a"><a class="order-btn" data-amount="40" data-item="Monthly upkeep" href="#order">Order</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="samples">
+  <div class="wrap">
+    <h2>Real samples you can download</h2>
+    <p class="sub">These were built for real requests and run before saving. Open them and judge the quality yourself.</p>
+    <div class="grid g3">
+      <div class="card sample"><div><span class="tag">Excel</span><h3>Construction estimate workbook</h3><p>Line items, markup, tax and a clean quote layout, with an Apps Script for one-click PDF quotes.</p></div><a class="dl" href="samples/construction-estimate.xlsx" download>Download .xlsx</a></div>
+      <div class="card sample"><div><span class="tag">Excel</span><h3>Business-day date calculator</h3><p>Add or subtract calendar or business days, skip holidays, run whole columns at once.</p></div><a class="dl" href="samples/date-calculator.xlsx" download>Download .xlsx</a></div>
+      <div class="card sample"><div><span class="tag">Excel</span><h3>Budget &amp; debt payoff planner</h3><p>Monthly budget, snowball vs. avalanche payoff schedule and charts.</p></div><a class="dl" href="samples/Budget-Debt-Payoff-Planner.xlsx" download>Download .xlsx</a></div>
+      <div class="card sample"><div><span class="tag">Data cleanup</span><h3>Purchase-price cleaner</h3><p>Normalizes messy price data, flags outliers, writes a before/after report and a SQL load file.</p></div><a class="dl" href="samples/prices_report.xlsx" download>Download report</a> <a class="dl" style="margin-top:4px" href="samples/clean_prices.py" download>Download script</a></div>
+      <div class="card sample"><div><span class="tag">Automation</span><h3>Lead pipeline report</h3><p>Merges county exports, removes duplicates, scores leads and builds an Excel report.</p></div><a class="dl" href="samples/leads_report.xlsx" download>Download .xlsx</a></div>
+      <div class="card sample"><div><span class="tag">Research</span><h3>50 premium skincare companies</h3><p>Researched company list with websites, HQ, category and source links.</p></div><a class="dl" href="samples/premium-skincare-companies.xlsx" download>Download .xlsx</a></div>
+      <div class="card sample"><div><span class="tag">Python</span><h3>Website change monitor</h3><p>Watches one part of a page and sends Telegram, email or Slack alerts with a diff.</p></div><a class="dl" href="samples/monitor.py" download>Download .py</a></div>
+      <div class="card sample"><div><span class="tag">Migration</span><h3>Zoho CRM to monday.com</h3><p>Field mapping, dry run, retry on rate limits, and a log of every record moved.</p></div><a class="dl" href="samples/migrate.py" download>Download .py</a></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>How ordering works</h2>
+    <p class="sub">No account, no calls, no back-and-forth to get started.</p>
+    <ol class="steps">
+      <li><b>Pick a package</b>Choose the size that fits your job and click its PayPal button.</li>
+      <li><b>Describe the job in the PayPal note</b>Say what you need and what the result should look like. Sample files can follow by reply email.</li>
+      <li><b>Get your files</b>Finished, tested work arrives at the email on your PayPal payment, with simple instructions.</li>
+      <li><b>Ask for changes</b>Reply with anything that's off and it gets fixed within your package's revisions.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>What if my job is bigger than the package I paid for?</summary><p>You'll get an exact fixed quote for the difference before any extra work starts. If you'd rather not go ahead, you get a full refund.</p></details>
+    <details><summary>Do you use AI?</summary><p>Yes. AI tools speed up the building and writing, and every deliverable is run, tested and checked against your brief before it's sent. If you don't want AI used on your job, say so in the note.</p></details>
+    <details><summary>What do I need to send?</summary><p>A short description and, if you have them, a sample of your data or the file to fix. Remove passwords and personal data you don't need to share.</p></details>
+    <details><summary>Who owns the work?</summary><p>You do. Code and files are yours to use and change once paid.</p></details>
+    <details><summary>Is there anything you won't do?</summary><p>No scraping behind logins or CAPTCHAs, no spam tools, nothing that breaks a site's terms or the law, and no academic work submitted as your own.</p></details>
+    <details><summary>Refunds?</summary><p>If the work can't be delivered as described, you get a full refund through PayPal.</p></details>
+  </div>
+</section>
+
+<section id="order" class="order">
+  <div class="wrap">
+    <h2>Order now</h2>
+    <p class="sub">Pay securely with PayPal (card works too, no PayPal account needed). Put your job description in the PayPal note.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Quick Fix · $25</h3><p>Small fix, one script or formula.</p><br><a class="btn order-btn" data-amount="25" data-item="Quick Fix" href="#order">Pay $25 with PayPal</a></div>
+      <div class="card"><h3>Standard · $75</h3><p>Complete tool, script, cleanup or list.</p><br><a class="btn order-btn" data-amount="75" data-item="Standard" href="#order">Pay $75 with PayPal</a></div>
+      <div class="card"><h3>Pro · $200</h3><p>Automation, integration or migration.</p><br><a class="btn order-btn" data-amount="200" data-item="Pro" href="#order">Pay $200 with PayPal</a></div>
+    </div>
+    <div id="pp-notice">PayPal checkout is being connected and opens shortly. Please check back soon.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 DoneDesk · Done-for-you automation, spreadsheets, data and research · Payments by PayPal</div>
+</footer>
+
+<script>
+  // ONE-LINE SETUP: put the PayPal.me username here (the part after paypal.me/), e.g. "DoneDesk".
+  const PAYPAL_ME = "";
+
+  document.querySelectorAll(".order-btn").forEach(function (a) {
+    if (PAYPAL_ME) {
+      a.href = "https://www.paypal.com/paypalme/" + encodeURIComponent(PAYPAL_ME) + "/" + a.dataset.amount + "USD";
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.addEventListener("click", function () {
+        document.getElementById("pp-notice").style.display = "block";
+      });
+    }
+  });
+</script>
+</body>
+</html>

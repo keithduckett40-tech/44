@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "website-contact-extractor",
+  "title": "Website Contact Extractor (emails, phones, socials)",
+  "description": "Give it business website URLs. It visits the homepage plus contact/about pages and returns public emails, phone numbers and social profile links per domain. Respects robots.txt.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": { "dataset": { "actorSpecification": 1, "views": { "overview": { "title": "Contacts", "transformation": { "fields": ["domain","emails","phones","linkedin","facebook","instagram","x","youtube","tiktok","pagesVisited","error"] }, "display": { "component": "table" } } } } }
+}

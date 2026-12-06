@@ -1,0 +1,11 @@
+{
+  "title": "Website Contact Extractor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": { "title": "Website URLs", "type": "array", "editor": "stringList", "description": "One website per line, e.g. https://example.com", "prefill": ["https://apify.com"] },
+    "maxPagesPerDomain": { "title": "Max pages per website", "type": "integer", "default": 6, "minimum": 1, "maximum": 30, "description": "Homepage plus likely contact/about/team pages." },
+    "respectRobotsTxt": { "title": "Respect robots.txt", "type": "boolean", "default": true, "description": "Skip pages the site disallows." }
+  },
+  "required": ["startUrls"]
+}

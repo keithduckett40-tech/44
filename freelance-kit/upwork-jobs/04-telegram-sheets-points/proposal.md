@@ -1,6 +1,6 @@
 # Proposal: TG Bot + Google Sheets Points Tracking System ($500 fixed)
 
-**Find the job on Upwork:** search "TG Bot Google Sheets Points Tracking".
+**Job link:** https://www.upwork.com/jobs/~022065529988840792206 (search "TG Bot Google Sheets Points Tracking")
 
 ---
 

@@ -1,6 +1,6 @@
 # Proposal: Python backend for text-message webhooks + PostgreSQL ($250 fixed)
 
-**Find the job on Upwork:** search "webhook text message PostgreSQL Python" (Python category, $250 fixed).
+**Job link:** https://www.upwork.com/jobs/~022065926021429101855 (Python + Django required, $250 fixed). Sample is Flask; offer to deliver it as a Django app.
 
 ---
 

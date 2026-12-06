@@ -1,6 +1,6 @@
 # Proposal: Automation developer for preforeclosure leads (Illinois, $150 fixed)
 
-**Find the job on Upwork:** search "Automation Developer for Preforeclosure Leads".
+**Job link:** https://www.upwork.com/jobs/~022065835336990962326
 
 ---
 

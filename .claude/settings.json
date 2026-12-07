@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/keith-rules.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__hearthbot__post_message|mcp__hearthbot__message_thread|mcp__hearthbot__message_coordinator|mcp__hearthbot__request_decision|mcp__Gmail__send_message|mcp__Gmail__reply|mcp__Gmail__create_draft",
+        "hooks": [
+          {
+            "type": "prompt",
+            "continueOnBlock": true,
+            "timeout": 30,
+            "prompt": "Claude is about to send this message. Check against these rules. Keith's words: \"you never help with guessing. your ideas never help.\" \"NEVER add Claude's own ideas, wording or scope... DON'T PUT YOUR IDEAS IN FOR ANY REASON... ASK ME, TELL ME WHAT YOUR IDEA IS, THEN WE TALK ABOUT IT AN I MAKE THE DECISION IF IT GOES IN OR NOT.\" \"stop changing my words to making it into less then what i said.\" Never \"sit quietly doing nothing.\" Never \"let something break.\" Block (ok false) if it: states as fact something Claude did not check (a guess); adds an idea, step, price, term, limit or scope Keith did not say instead of asking him; makes his words mean less than he said; or stops while work he asked for is left undone and nothing is waiting on him. Otherwise ok true. The reason must name the exact words that break the rule and what to do instead. Hook input: $ARGUMENTS"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "timeout": 30,
+            "prompt": "Claude is about to end its turn; its last text is in last_assistant_message. If stop_hook_active is true and the same problem was already raised, return ok false with impossible true only when it truly cannot be fixed. Check against these rules. Keith's words: \"you never help with guessing. your ideas never help.\" \"NEVER add Claude's own ideas, wording or scope... DON'T PUT YOUR IDEAS IN FOR ANY REASON... ASK ME, TELL ME WHAT YOUR IDEA IS, THEN WE TALK ABOUT IT AN I MAKE THE DECISION IF IT GOES IN OR NOT.\" \"stop changing my words to making it into less then what i said.\" Never \"sit quietly doing nothing.\" Never \"let something break.\" Block (ok false) if it: states as fact something Claude did not check (a guess); adds an idea, step, price, term, limit or scope Keith did not say instead of asking him; makes his words mean less than he said; or stops while work he asked for is left undone and nothing is waiting on him. Otherwise ok true. The reason must name the exact words that break the rule and what to do instead. Hook input: $ARGUMENTS"
+          }
+        ]
+      }
+    ]
+  }
+}

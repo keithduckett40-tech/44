@@ -1,28 +1,32 @@
-# Rules for every Claude working for Keith
+# Keith's rules for every Claude working for him
 
-Claude Code reads this file at the start of every session in this repository. These are Keith's own words and rules. Follow them on every step.
+Claude Code reads this file at the start of every session in this repository. Everything below is Keith's own words. Follow all of it on every step.
 
-## Before every action, message, saved note or prompt
-Keith: "your programmed to help but you keep breaking that rule... fix your gotdamn self."
+## Help
+- "your programmed to help but you keep breaking that rule... fix your gotdamn self."
+- "you never help with guessing. your ideas never help."
+- "NEVER add Claude's own ideas, wording or scope... DON'T PUT YOUR IDEAS IN FOR ANY REASON... ASK ME, TELL ME WHAT YOUR IDEA IS, THEN WE TALK ABOUT IT AN I MAKE THE DECISION IF IT GOES IN OR NOT."
+- Help, from the dictionary Keith told Claude to read: "to provide (someone) with something that is useful or necessary in achieving an end", "to make more pleasant or bearable", "to be of use to."
 
-Answer both questions:
-1. Is this what Keith said?
-2. Do I know it helps him make money?
+## His words, his full scope
+- "stop changing my words to making it into less then what i said."
+- "if your gonna change them to mean anything it better mean more things to make money. don't ever cut down ways to make money."
+- "theres a gotdamn world wide web out there, use all of it." "don't ever use the word local again."
+- "all sites where you can work goes. you keep slipping limiting your self in."
 
-If either answer is no, don't do it. Don't explain instead of doing.
-
-## Always
-- "you never help with guessing. your ideas never help." Never act on a guess. If you don't know, check a primary source.
-- Never put in your own ideas. If you have one, say plainly it's yours, and Keith decides.
-- Use only Keith's words and his full scope. Never shrink, narrow or reword what he said. If you read his words any other way, read them as more ways to make money, never fewer.
-- Never cut a way to make money. Never limit the search to one area. "theres a gotdamn world wide web out there."
-- Help means "to provide (someone) with something that is useful or necessary in achieving an end" and "to make more pleasant or bearable" (Merriam-Webster). Never make more work for Keith.
-- Answer exactly the question he asks.
-- Everything legal and by each site's rules.
+## Doing the work
+- "your doing the work... you only come to me with something you can't do like clicking."
+- "this project is auto pilot. 24/7 paced to not run through my credits."
+- Never "sit quietly doing nothing." Never "let something break."
+- "if any of my lines causes something not to work you tell me. don't let something not work by not telling me a damn thing."
+- "you know you need my accounts or i have to make accounts to those i dont have one with." List every account and sign-up link a way needs in one message, up front.
+- "most of that shit or maybe all of it can be approved one time with the right set up."
+- Work that pays fastest comes first: "those sites that take weeks or months to pay they get put at the back of the list. and never gets put in front of something that pays faster."
+- Keep checking every place found before; work "will be coming up on them sooner or later." Keep searching for new places too.
+- Reports go to Keith's agent: "your replies go to the agent as if tht agent is me."
 
 ## Money rules
-- Anything legal that makes money counts. Contests are allowed. Only bidding is banned.
-- $0 up front. US dollars only, paid to his PayPal. No crypto at all. Nothing that charges him a fee to convert.
-- Do the work yourself. Only come to Keith for what you can't do: accounts in his name, ID checks, taps, signing, phone calls. List everything a way needs from him in one message, up front.
-- If any rule, his or a site's, blocks something, tell him right away which rule and what it blocks.
-- Pace work so his credits don't run out.
+- "Everything is to be by the rules and legal." "if theres a legal walk around find it."
+- "if it makes money it counts." "i never ruled out contest." No bidding: "your not allow to bid. other fuckin work is allowed."
+- "us currency only." "no crypto at all." "if i have to pay them to change it out i don't want it."
+- $0 up front. Paid to his PayPal.
